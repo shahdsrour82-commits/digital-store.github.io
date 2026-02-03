@@ -1,492 +1,233 @@
-/* =========================
-   RESET + GLOBAL SETTINGS
-========================= */
+/* ===============================
+   Global Reset & Base
+================================ */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html {
-    font-size: 16px;
-}
-
 body {
-    font-family: "Segoe UI", Tahoma, sans-serif;
-    background: linear-gradient(180deg, #f4f6fb, #e6ecf5);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: #f8f9fa;
     color: #333;
     line-height: 1.6;
 }
 
-/* =========================
-   HEADER
-========================= */
-header {
-    width: 100%;
-    height: 70px;
-    background: linear-gradient(90deg, #957339, #523708);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 40px;
-    position: fixed;
-    top: 0;
-    z-index: 100;
-    transition: all 0.3s ease;
-}
-
-header h1 {
-    font-size: 1.5rem;
-    color: #fff;
-}
-
-header nav a {
-    color: #fff;
+a {
     text-decoration: none;
-    margin-left: 20px;
-    font-size: 1rem;
-    font-weight: 500;
-    transition: 0.3s;
+    color: inherit;
 }
 
-header nav a:hover {
-    text-decoration: underline;
-    transform: scale(1.1);
+section {
+    padding: 70px 0;
 }
 
-header.header-scroll {
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+.container {
+    max-width: 1140px; /* Bootstrap standard */
 }
 
-/* =========================
-   HERO SECTION
-========================= */
+/* ===============================
+   Header & Navbar
+================================ */
+.navbar {
+    background-color: #523708;
+    padding: 12px 0;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #fff !important;
+}
+
+.nav-link {
+    color: #f1f1f1 !important;
+    margin-left: 15px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #d8b37f !important;
+}
+
+/* ===============================
+   Hero Section
+================================ */
 .hero {
-    width: 100%;
-    min-height: 380px;
-    background: url("https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg")
-        no-repeat center / cover;
+    min-height: 85vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+
+    background-image:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
     text-align: center;
-    padding: 40px 20px;
     color: #fff;
+    padding: 40px 15px;
 }
 
 .hero h2 {
-    font-size: 2.2rem;
-    margin-bottom: 10px;
-    text-shadow: 1px 2px 5px rgba(0,0,0,0.4);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
 }
 
 .hero p {
     font-size: 1.1rem;
-    margin-bottom: 25px;
-    max-width: 500px;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+    max-width: 650px;
+    margin: 0 auto 25px;
 }
 
 .hero .btn {
-    display: inline-block;
-    padding: 12px 32px;
-    background: linear-gradient(90deg, #523708, #957339);
-    color: #fff;
-    border-radius: 30px;
-    text-decoration: none;
+    background-color: #957339;
+    border: none;
+    padding: 12px 35px;
     font-size: 1rem;
-    font-weight: bold;
-    transition: 0.3s;
 }
 
 .hero .btn:hover {
-    opacity: 0.9;
-    transform: scale(1.05);
+    background-color: #523708;
 }
 
-/* =========================
-   FEATURED PRODUCTS
-========================= */
-.featured {
-    width: 100%;
-    padding: 60px 40px;
+/* ===============================
+   Products Section
+================================ */
+.products h3 {
     text-align: center;
-    color: #523708;
-}
-
-.featured h3 {
-    font-size: 1.8rem;
     margin-bottom: 40px;
+    font-size: 1.8rem;
 }
 
-.products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 30px;
-    max-width: 1100px;
-    margin: auto;
+.card {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    height: 100%;
 }
 
-.product-card {
-    background: #ffffff;
-    border-radius: 16px;
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card img {
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.card-body {
     padding: 20px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
     text-align: center;
 }
 
-.product-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+.card-title {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
 }
 
-.product-card img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 12px;
+.card-text {
+    font-size: 0.95rem;
     margin-bottom: 15px;
 }
 
-.product-card h4 {
-    font-size: 1.1rem;
-    margin-bottom: 8px;
-}
-
-.product-card p {
-    font-size: 1rem;
-    font-weight: bold;
-    background: linear-gradient(90deg, #957339, #523708);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 12px;
-}
-
-.product-card button {
-    width: 100%;
-    height: 42px;
+.card .btn {
+    background-color: #957339;
     border: none;
-    border-radius: 22px;
-    background: linear-gradient(90deg, #957339, #523708);
-    color: #fff;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: 0.3s;
 }
 
-.product-card button:hover {
-    opacity: 0.9;
-    transform: scale(1.05);
+.card .btn:hover {
+    background-color: #523708;
 }
 
-/* =========================
-   WHY CHOOSE US
-========================= */
-.why-us {
-    padding: 80px 40px;
-    background: #fff;
-    text-align: center;
-}
-
-.why-us h2 {
-    font-size: 2rem;
-    margin-bottom: 40px;
-    color: #523708;
-}
-
-.why-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 30px;
-    max-width: 1000px;
-    margin: auto;
-}
-
-.why-box {
-    padding: 25px;
-    /*background: url("https://images.pexels.com/photos/270404/pexels-photo-270404.jpeg") no-repeat center/cover;*/
-    background-size: cover;
-    color: #000000;
-    border-radius: 16px;
-    transition: transform 0.3s;
-    text-shadow: 1px 1px 3px rgba(105, 52, 15, 0.5);
-}
-
-.why-box:hover {
-    transform: translateY(-8px);
-}
-
-
-/* =========================
-   TESTIMONIALS
-========================= */
-.testimonials {
-    padding: 80px 40px;
-    background: #f4f7fa;
-    text-align: center;
-}
-
-.testimonials h2 {
-    font-size: 2rem;
-    margin-bottom: 40px;
-    color: #523708;
-}
-
-.test-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
-    max-width: 900px;
-    margin: auto;
-}
-
-
-.test-box:hover {
-    transform: translateY(-8px);
-}
-
-.test-box p {
-    font-style: bold;
-    margin-bottom: 10px;
-}
-
-.test-box span {
-    font-weight: bold;
-    color: #523708;
-}
-
+/* ===============================
+   Cart Section
+================================ */
 .cart-section {
-    max-width: 900px;
-    margin: 50px auto;
-    padding: 20px;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    text-align: center;
+    padding: 60px 0;
 }
 
-.cart-section h2 {
-    text-align: center;
-    color: #523708;
+.cart-section h3 {
     margin-bottom: 30px;
-    font-size: 2rem;
-}
-
-.cart-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 20px;
-}
-
-.cart-table th,
-.cart-table td {
-    padding: 12px 15px;
     text-align: center;
-    border-bottom: 1px solid #eee;
 }
 
-.cart-table th {
-    background: linear-gradient(90deg, #957339, #523708);
+.table {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table th {
+    background-color: #523708;
     color: #fff;
-    font-weight: bold;
+    font-weight: normal;
 }
 
-.cart-table td input.qty {
-    width: 60px;
-    padding: 5px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
+.table td,
+.table th {
+    padding: 12px;
+    vertical-align: middle;
     text-align: center;
-}
-
-.cart-table button.remove-item {
-    background: #523708;
-    color: #fff;
-    border: none;
-    border-radius: 12px;
-    padding: 6px 12px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.cart-table button.remove-item:hover {
-    opacity: 0.8;
-
-}
-
-.cart-total {
-    text-align: right;
-    margin-top: 15px;
-}
-
-.cart-total p {
-    font-size: 1.3rem;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.cart-total button#checkout {
-    padding: 12px 25px;
-    background: linear-gradient(90deg, #957339, #523708);
-    color: #fff;
-    border: none;
-    border-radius: 25px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.cart-total button#checkout:hover {
-    opacity: 0.9;
-    transform: scale(1.05);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .cart-section {
-        margin: 50px 15px;
-    }
-
-    .cart-table th, .cart-table td {
-        padding: 10px;
-        font-size: 0.9rem;
-    }
-
-    .cart-total p {
-        font-size: 1.1rem;
-    }
-}
-/* =========================
-   CONTACT SECTION
-========================= */
-.contact {
-    padding: 80px 40px;
-    background: #fff;
-    text-align: center;
-}
-
-.contact h2 {
-    font-size: 2rem;
-    margin-bottom: 20px;
-    color: #523708;
-}
-
-.contact p {
-    font-size: 1rem;
-    margin-bottom: 10px;
-}
-
-/* =========================
-   CART SECTION STYLE
-========================= */
-.cart-section {
-    max-width: 900px;
-    margin: 120px auto 60px; /* للابتعاد عن الهيدر */
-    padding: 20px;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    text-align: center;
-}
-
-.cart-section h2 {
-    text-align: center;
-    color: #523708;
-    margin-bottom: 30px;
-    font-size: 2rem;
-}
-
-.cart-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 20px;
-}
-
-.cart-table th,
-.cart-table td {
-    padding: 12px 15px;
-    text-align: center;
-    border-bottom: 1px solid #eee;
-}
-
-.cart-table th {
-    background: linear-gradient(90deg, #957339, #523708);
-    color: #fff;
-    font-weight: bold;
-}
-
-.cart-table td {
     font-size: 0.95rem;
 }
 
-.cart-total {
-    text-align: right;
-    margin-top: 15px;
+.qty {
+    width: 70px;
+    text-align: center;
 }
 
-.cart-total p {
-    font-size: 1.3rem;
+.remove-btn {
+    color: #dc3545;
+    cursor: pointer;
     font-weight: bold;
-    margin-bottom: 10px;
 }
 
-.cart-total button {
-    padding: 12px 25px;
-    background: linear-gradient(90deg, #957339, #523708);
+/* ===============================
+   Buttons
+================================ */
+.btn-main {
+    background-color: #957339;
     color: #fff;
     border: none;
-    border-radius: 25px;
-    font-size: 1rem;
-    cursor: pointer;
+    padding: 10px 25px;
 }
 
-.cart-total button:hover {
-    opacity: 0.9;
+.btn-main:hover {
+    background-color: #523708;
 }
 
- 
+/* ===============================
+   Footer
+================================ */
 footer {
-    width: 100%;
-    height: 60px;
-    background: #523708;
+    background-color: #523708;
     color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.9rem;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* ===============================
+   Responsive Fixes
+================================ */
 @media (max-width: 768px) {
-    header {
-        padding: 0 20px;
-    }
-
-    header h1 {
-        font-size: 1.2rem;
-    }
-
     .hero h2 {
-        font-size: 1.7rem;
+        font-size: 2rem;
     }
 
-    .products {
-        grid-template-columns: 1fr;
+    .hero p {
+        font-size: 1rem;
     }
 
-    .why-grid,
-    .test-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .featured {
-        padding: 40px 20px;
-    }
-
-    .cart-details {
-        margin: 40px 15px;
+    .card img {
+        height: 180px;
     }
 }
