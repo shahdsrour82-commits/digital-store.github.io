@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Products Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>Digital Products Store</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#why">Why Us</a>
+        <a href="#cart">Cart</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <h2>High Quality Digital Products</h2>
+    <p>Templates, E-books, and Design Resources</p>
+    <a href="#products" class="btn">Browse Products</a>
+</section>
+
+<!-- Featured Products -->
+<section class="featured" id="products">
+    <h3>Featured Products</h3>
+
+    <div class="products">
+
+        <!-- Product 1 -->
+        <div class="product-card">
+            <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg" alt="CV Template">
+            <h4>CV Template</h4>
+            <p>$5</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+            <img src="https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg" alt="UI Design Kit">
+            <h4>UI Design Kit</h4>
+            <p>$10</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+            <img src="https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg" alt="E-book Web Basics">
+            <h4>E-book: Web Basics</h4>
+            <p>$7</p>
+            <button>Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<!-- Why Choose Us -->
+<section class="why-us" id="why">
+    <h2>Why Choose Our Store?</h2>
+
+    <div class="why-grid">
+        <div class="why-box">
+            <h3>Instant Download</h3>
+            <p>Get your digital products immediately after purchase.</p>
+        </div>
+
+        <div class="why-box">
+            <h3>Professional Quality</h3>
+            <p>Designed for students and professionals.</p>
+        </div>
+
+        <div class="why-box">
+            <h3>Secure Payment</h3>
+            <p>Safe and reliable checkout experience.</p>
+        </div>
+    </div>
+</section>
+     <!-- Cart Section -->
+<section class="cart-section" id="cart">
+    <h2>Your Shopping Cart</h2>
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="cart-items">
+            <tr>
+                <td>CV Template</td>
+                <td>$5</td>
+                <td><input type="number" class="qty" value="1" min="1"></td>
+                <td>$5</td>
+                <td><button class="remove-item">Remove</button></td>
+            </tr>
+            <tr>
+                <td>UI Design Kit</td>
+                <td>$10</td>
+                <td><input type="number" class="qty" value="1" min="1"></td>
+                <td>$10</td>
+                <td><button class="remove-item">Remove</button></td>
+            </tr>
+            <tr>
+                <td>E-book: Web Basics</td>
+                <td>$7</td>
+                <td><input type="number" class="qty" value="1" min="1"></td>
+                <td>$7</td>
+                <td><button class="remove-item">Remove</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="cart-total">
+        <p>Total: $22</p>
+        <button id="checkout">Proceed to Checkout</button>
+    </div>
+</section>
+
+
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: support@digitalstore.com</p>
+    <p>Phone: +970 599 000 000</p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Digital Store. All Rights Reserved.</p>
+</footer>
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Custom JS -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
